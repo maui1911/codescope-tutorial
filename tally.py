@@ -12,6 +12,13 @@ class Counts:
     words: int
     chars: int
 
+    def __add__(self, other: "Counts") -> "Counts":
+        return Counts(
+            lines=self.lines + other.lines,
+            words=self.words + other.words,
+            chars=self.chars + other.chars,
+        )
+
 
 def count(text: str) -> Counts:
     return Counts(lines=text.count("\n"), words=len(text.split()), chars=len(text))

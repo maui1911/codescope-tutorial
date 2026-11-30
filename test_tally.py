@@ -14,6 +14,12 @@ class CountTest(unittest.TestCase):
     def test_empty_text_counts_nothing(self):
         self.assertEqual(count(""), Counts(lines=0, words=0, chars=0))
 
+    def test_counts_add_up_per_column(self):
+        self.assertEqual(
+            Counts(lines=1, words=2, chars=3) + Counts(lines=4, words=5, chars=6),
+            Counts(lines=5, words=7, chars=9),
+        )
+
 
 class MainTest(unittest.TestCase):
     def test_prints_one_row_per_file(self):
