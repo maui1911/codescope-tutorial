@@ -1,0 +1,30 @@
+import io
+import tempfile
+import unittest
+from contextlib import redirect_stdout
+from pathlib import Path
+
+from tally import Counts, count, main
+
+
+class CountTest(unittest.TestCase):
+    def test_counts_lines_words_and_chars(self):
+        self.assertEqual(count("one two\nthree\n"), Counts(lines=2, words=3, chars=14))
+
+    def test_empty_text_counts_nothing(self):
+        self.assertEqual(count(""), Counts(lines=0, words=0, chars=0))
+
+
+class MainTest(unittest.TestCase):
+    def test_prints_one_row_per_file(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "notes.txt"
+            path.write_text("a b c\n", encoding="utf-8")
+            out = io.StringIO()
+            with redirect_stdout(out):
+                main([str(path)])
+        self.assertEqual(out.getvalue().split(), ["1", "3", "6", str(path)])
+
+
+if __name__ == "__main__":
+    unittest.main()
