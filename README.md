@@ -9,9 +9,11 @@ python tally.py README.md tally.py
 ```text
      13      54     374 README.md
      31      79     799 tally.py
+     44     133    1173 total
 ```
 
-The columns are lines, words and characters, then the file.
+The columns are lines, words and characters, then the file. With more than one file, a last
+`total` row adds them up.
 
 Run the tests with `python -m unittest`.
 
