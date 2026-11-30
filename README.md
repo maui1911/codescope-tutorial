@@ -6,6 +6,13 @@ A small `wc` in Python: counts lines, words and characters in text files.
 python tally.py README.md tally.py
 ```
 
+```text
+     13      54     374 README.md
+     31      79     799 tally.py
+```
+
+The columns are lines, words and characters, then the file.
+
 Run the tests with `python -m unittest`.
 
 This repository is the sandbox for [CodeScope](https://github.com/maui1911/CodeScope)'s board
