@@ -24,13 +24,21 @@ def count(text: str) -> Counts:
     return Counts(lines=text.count("\n"), words=len(text.split()), chars=len(text))
 
 
+def row(counts: Counts, label: str) -> str:
+    return f"{counts.lines:>7} {counts.words:>7} {counts.chars:>7} {label}"
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="tally", description=__doc__)
     parser.add_argument("files", nargs="+", type=Path, help="text files to count")
     args = parser.parse_args(argv)
+    total = Counts(lines=0, words=0, chars=0)
     for path in args.files:
         counts = count(path.read_text(encoding="utf-8"))
-        print(f"{counts.lines:>7} {counts.words:>7} {counts.chars:>7} {path}")
+        print(row(counts, str(path)))
+        total += counts
+    if len(args.files) > 1:
+        print(row(total, "total"))
     return 0
 
 

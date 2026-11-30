@@ -22,7 +22,7 @@ class CountTest(unittest.TestCase):
 
 
 class MainTest(unittest.TestCase):
-    def test_prints_one_row_per_file(self):
+    def test_prints_one_file_without_a_total_row(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "notes.txt"
             path.write_text("a b c\n", encoding="utf-8")
@@ -30,6 +30,24 @@ class MainTest(unittest.TestCase):
             with redirect_stdout(out):
                 main([str(path)])
         self.assertEqual(out.getvalue().split(), ["1", "3", "6", str(path)])
+
+    def test_ends_several_files_with_an_aligned_total_row(self):
+        with tempfile.TemporaryDirectory() as folder:
+            first = Path(folder) / "first.txt"
+            first.write_text("a b c\n", encoding="utf-8")
+            second = Path(folder) / "second.txt"
+            second.write_text("d\ne\n", encoding="utf-8")
+            out = io.StringIO()
+            with redirect_stdout(out):
+                main([str(first), str(second)])
+        self.assertEqual(
+            out.getvalue().splitlines(),
+            [
+                f"      1       3       6 {first}",
+                f"      2       2       4 {second}",
+                "      3       5      10 total",
+            ],
+        )
 
 
 if __name__ == "__main__":
