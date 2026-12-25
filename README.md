@@ -11,7 +11,8 @@ python tally.py README.md tally.py
      31      79     799 tally.py
 ```
 
-The columns are lines, words and characters, then the file.
+The columns are lines, words and characters, then the file. On a terminal the counts are coloured;
+set `NO_COLOR` to any non-empty value to turn that off.
 
 Run the tests with `python -m unittest`.
 
